@@ -1,0 +1,66 @@
+{
+  "version": "1.0",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "radio",
+      "label": "Are you currently pregnant?",
+      "required": true,
+      "options": [
+        { "value": "Yes", "label": "Yes" },
+        { "value": "No", "label": "No" }
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "select",
+      "label": "Select Trimester",
+      "required": true,
+      "showWhen": {
+        "questionId": "q1",
+        "value": "Yes",
+        "operator": "equals"
+      },
+      "options": [
+        { "value": "First", "label": "First Trimester" },
+        { "value": "Second", "label": "Second Trimester" },
+        { "value": "Third", "label": "Third Trimester" }
+      ],
+      "placeholder": "Choose trimester..."
+    },
+    {
+      "id": "q3",
+      "type": "multi-select",
+      "label": "Do you have any of the following conditions? (Select all that apply)",
+      "required": false,
+      "options": [
+        { "value": "Diabetes", "label": "Diabetes" },
+        { "value": "Hypertension", "label": "Hypertension" },
+        { "value": "Asthma", "label": "Asthma" },
+        { "value": "None", "label": "None of the above" }
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "select",
+      "label": "Dietary preference",
+      "required": true,
+      "options": [
+        { "value": "Vegetarian", "label": "Vegetarian" },
+        { "value": "Vegan", "label": "Vegan" },
+        { "value": "Non-vegetarian", "label": "Non-vegetarian" }
+      ],
+      "placeholder": "Select preference..."
+    },
+    {
+      "id": "q5",
+      "type": "compound",
+      "label": "Height",
+      "required": true,
+      "subFields": [
+        { "key": "feet", "label": "Feet", "unit": "feet", "min": 0, "max": 8, "placeholder": "0" },
+        { "key": "inches", "label": "Inches", "unit": "inches", "min": 0, "max": 11, "placeholder": "0" }
+      ]
+    }
+  ]
+}
